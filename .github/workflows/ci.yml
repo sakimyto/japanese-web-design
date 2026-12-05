@@ -1,4 +1,4 @@
-name: Check skill and guide
+name: Check skill package and tooling
 
 on: [push, pull_request]
 
@@ -18,7 +18,7 @@ jobs:
           node-version: '26.12.1'
       - name: Check generated references and skill package
         run: python3 scripts/package.py check
-      - name: Test data, package and broken variants
+      - name: Test catalog, package, UI checks and recipes
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Build the skill ZIP
         run: python3 scripts/package.py pack

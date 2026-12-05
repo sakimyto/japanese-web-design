@@ -6,6 +6,8 @@
 
 [Webガイド](https://sakimyto.com/japanese-web-design) · [AI向け資料](https://sakimyto.com/japanese-web-design/for-ai) · [v1.0.1のZIP](https://github.com/sakimyto/japanese-web-design/releases/tag/v1.0.1) · [sakimytoの実験](https://sakimyto.com/lab/japanese-web-design)
 
+公開済みはv1.0.1です。開発中の1.1.0では64項目の適用条件と優先度、実装例、評価チェックを更新し、検索CLIと静的チェッカーを追加しています。下のインストール例は公開済みのv1.0.1を指定します。
+
 ## 導入
 
 [skills CLI](https://github.com/vercel-labs/skills)で、プロジェクトのディレクトリから追加します。Node.jsの条件はCLIの公式資料で確認してください。
@@ -38,7 +40,7 @@ japanese-web-design を使って、この画面の日本語をレビューして
 
 ## 収録内容
 
-一次資料39件を参照した8分野64項目。各項目に、使う場面、実践、例、例外、確認方法、出典があります。
+開発版は資料42件を参照した8分野64項目です。各項目に適用条件、例、例外、確認方法、出典があり、1.1.0から優先度の目安と主な対象画面が加わります。
 
 | 分野 | 主な内容 |
 | --- | --- |
@@ -53,7 +55,7 @@ japanese-web-design を使って、この画面の日本語をレビューして
 
 [実装例](skills/japanese-web-design/references/recipes.md)と[8つの評価課題](skills/japanese-web-design/references/evaluation.md)も同梱します。
 
-技術仕様・標準の解説は18項目、企業等の公開実践は13項目、編集上の仮説は33項目。特定企業のサイズ基準や数値の目安を、全ての日本語サイトの義務にはしません。日本語固有の判断に加え、日本語で問題が出やすい共通事項も含みます。
+技術仕様・標準の解説、企業等の公開実践、編集上の仮説は区別します。特定企業のサイズ基準や数値の目安を、全ての日本語サイトの義務にはしません。日本語固有の判断に加え、日本語で問題が出やすい共通事項も含みます。
 
 ## 検証と限界
 
@@ -61,16 +63,31 @@ japanese-web-design を使って、この画面の日本語をレビューして
 
 生成AIの出力改善率や、日本語話者による独立した比較評価はまだ測定していません。Webガイドの修正例は自作の編集例であり、スキルの効果を測った実験結果ではありません。実IMEやスクリーンリーダーを含む全環境への対応も保証しません。確認した範囲は [検証記録](docs/verification.md) に残します。
 
+## 開発版の検索と静的チェック
+
+リポジトリのルートから実行します。追加ライブラリは不要です。これらのツールは `scripts/` にあり、スキルZIPには入りません。
+
+```sh
+python3 scripts/package.py list
+python3 scripts/package.py show F01
+python3 scripts/package.py search '和欧混植'
+python3 scripts/lint_jp_ui.py path/to/page.html path/to/theme.css path/to/form.js
+```
+
+`list` と `search` はルールID・分野・タイトルをタブ区切りで表示します。`show` は実装例と出典を含むルール詳細を表示します。検索は全角・半角や英字の大小を区別しません。英数字だけの語は、別の英数字の途中では一致しません。該当なしは終了コード1です。
+
+静的チェッカーは指定したUTF-8のHTML・CSS・JavaScriptを読み、ファイルと行番号、ルールIDを返します。文字サイズの `clamp()`、全体の字間、言語を考慮しない均等配置、ルビの `rp`、独自EnterのIMEガードを確認します。終了コードは0が指摘なし、1が要確認箇所あり、2が読み込み・入力形式のエラーです。テンプレート言語、CSSカスケードやJSのデータフローは解釈せず、実ブラウザや支援技術でも確認してください。
+
 ## 開発
 
-Python 3.15.0とNode.js 26.12.1で検査しています。生成とテストに追加のライブラリは不要です。
+Python 3.15.0とNode.js 26.12.1で検査しています。生成に追加ライブラリは不要です。JavaScript実装例のテストにはNode.jsを使います。
 
 ```sh
 bun run build
 bun run test
 ```
 
-編集元は `catalog.json`。ルールを変えたら、生成した参照Markdownと同じ変更に含めます。Webガイドは、リリースしたタグの `catalog.json` を sakimyto.com 側へ取り込んで表示します。CSS例・実装例・評価課題・スキル本体はそれぞれの元ファイルを編集します。
+編集元は `catalog.json`。構造は [catalog.schema.json](catalog.schema.json)、出典の取得記録と監査専用資料の区別は `source-audit.json` にあります。ルールを変えたら、生成した参照Markdownと同じ変更に含めます。Webガイドは、リリースしたタグの `catalog.json` を sakimyto.com 側へ取り込んで表示します。CSS例・実装例・評価課題・スキル本体はそれぞれの元ファイルを編集します。
 
 公開手順と復旧方法は [releasing.md](docs/releasing.md) にあります。
 
