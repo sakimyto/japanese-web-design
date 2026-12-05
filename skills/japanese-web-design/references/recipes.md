@@ -176,7 +176,7 @@ composer.addEventListener('keydown', (event) => {
 })
 ```
 
-一部のSafari系環境では `compositionend` が先に届き、確定Enterの `isComposing` は偽でも `keyCode` は229になる。フラグを `compositionend` で消すだけではこの順序を扱えない。229は非推奨APIを使う互換策で、固定時間で後続のEnterを止めない。ボタンとキーの両方を `submit` で処理し、`form.submit()` で検証を迂回しない。実機で候補確定、次のEnter、Shift+Enter、ボタン、モバイルキーボードを試す。[WebKitの観測記録](https://bugs.webkit.org/show_bug.cgi?id=324380)
+一部のSafari系環境では `compositionend` が先に届き、確定Enterの `keydown` では `isComposing` が偽でも `keyCode` が229になる。一方、続く `keyup` では `keyCode` が13・`isComposing` が偽になるため、送信判定は `keyup` や `keypress` ではなく `keydown` に限定する。フラグを `compositionend` で消すだけではこの順序を扱えない。229は非推奨APIを使う互換策で、固定時間で後続のEnterを止めない。ボタンとキーの両方を `submit` で処理し、`form.submit()` で検証を迂回しない。実機で候補確定、次のEnter、Shift+Enter、ボタン、モバイルキーボードを試す。[WebKitの観測記録](https://bugs.webkit.org/show_bug.cgi?id=324380)
 
 ## 確定済みの入力を書記素単位で数える
 

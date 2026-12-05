@@ -73,8 +73,9 @@ def lint_css(text, *, inline=False):
     for offset, selector, body in blocks:
         declarations = list(DECLARATION.finditer(body.lower()))
         props = {match[1]: re.sub(r'\s*!\s*important\s*$', '', match[2]).strip() for match in declarations}
+        last_index = {match[1]: index for index, match in enumerate(declarations)}
         selectors = [part.strip() for part in selector.lower().split(',')]
-        for match in declarations:
+        for index, match in enumerate(declarations):
             key = match[1]
             value = re.sub(r'\s*!\s*important\s*$', '', match[2]).strip()
             rule = None
@@ -82,13 +83,13 @@ def lint_css(text, *, inline=False):
                 preferred = clamp_preferred(value)
                 if preferred and VIEWPORT.search(preferred) and not FONT_RELATIVE.search(preferred):
                     rule = 'A02'
-            elif key == 'letter-spacing' and not NEUTRAL_SPACING.fullmatch(value):
-                if any(part in ('html', 'body', '*', ':root') for part in selectors):
+            elif key == 'letter-spacing' and index == last_index[key] and not NEUTRAL_SPACING.fullmatch(value):
+                if any(re.fullmatch(r'(?:html|body|\*|:root)(?:[.#\[][^\s>+~]*)?', part) for part in selectors):
                     rule = 'T05'
-            elif key == 'text-align' and value == 'justify':
-                # Get quoted :lang("ja") values from the original selector.
+            elif key == 'text-align' and index == last_index[key] and value == 'justify':
+                # Get quoted :lang("ja") values from the original selector, ignoring negated :not(...).
                 original = text[offset - len(selector) - 1:offset - 1] if not inline else ''
-                languages = [LANG.search(part) for part in original.split(',')]
+                languages = [LANG.search(re.sub(r':not\([^)]*\)', '', part)) for part in original.split(',')]
                 if any(not lang or (lang[1].lower().split('-')[0] != 'ja' and props.get('hyphens') != 'auto')
                        for lang in languages):
                     rule = 'C05'
@@ -128,7 +129,7 @@ def lint_js(text):
 
     for props in scopes.values():
         if 'isComposing' not in props or not any(
-            compared(index, {'"Enter"', "'Enter'"}, {'===', '=='}) for index in props.get('key', ())
+            compared(index, {'"Enter"', "'Enter'"}, {'===', '==', '!==', '!='}) for index in props.get('key', ())
         ):
             continue
         if any(compared(index, {'229'}, {'===', '==', '!==', '!='})

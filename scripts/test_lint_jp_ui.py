@@ -21,10 +21,13 @@ class LintTests(unittest.TestCase):
             ('css', '/* body {letter-spacing:.2em} */\n.card {content: "font-size: clamp(1px, 2vw, 3px)"}', []),
             ('css', '@media (width > 320px) { h1 {font-size: clamp(1rem, 3vw, 3rem)} }', ['A02']),
             ('css', 'html, body { letter-spacing: .1em }', ['T05']),
+            ('css', 'body.page { letter-spacing: .1em }', ['T05']),
+            ('css', 'body { letter-spacing: .1em; letter-spacing: normal }', []),
             ('css', '* {letter-spacing: -1px !important}', ['T05']),
             ('css', 'body {letter-spacing: 0em !important} .label {letter-spacing:.1em}', []),
             ('css', 'article {text-align: justify}', ['C05']),
             ('css', 'article:lang(ja) {text-align: justify}', []),
+            ('css', 'article:not(:lang(ja)) {text-align: justify}', ['C05']),
             ('css', 'article:lang(en) {text-align: justify; hyphens:auto}', []),
             ('css', 'article:lang(en) {text-align: justify}', ['C05']),
             ('css', 'article:lang(ja), body {text-align: justify}', ['C05']),
@@ -39,6 +42,8 @@ class LintTests(unittest.TestCase):
             ('html', '<style>\nbody {letter-spacing:.1em}\n</style>', ['T05']),
             ('html', '<p style="font-size: clamp(1rem, 3vw, 2rem)">見出し</p>', ['A02']),
             ('js', "if (e.key === 'Enter' && !e.isComposing) submit();", ['F01']),
+            ('js', "function f(e) { if (e.key !== 'Enter') return false; return !e.isComposing; }", ['F01']),
+            ('js', "function f(e) { if (e.key !== 'Enter') return false; return !e.isComposing && e.keyCode !== 229; }", []),
             ('js', "if (e.isComposing) return; if (e.key === 'Enter') submit();", ['F01']),
             ('js', "if ('Enter' === e.key && !e.isComposing && e.keyCode !== 229) submit();", []),
             ('js', "if (e.key === 'Enter' && !e.isComposing && 229 !== other.keyCode) submit();", ['F01']),
@@ -169,7 +174,10 @@ assert.equal(prevented, 1)
 """
         result = run_js(setup + handler + assertions)
         self.assertEqual(result.returncode, 0, result.stderr)
-        broken = run_js(setup + handler.replace(' && event.keyCode !== 229', '') + assertions)
+        self.assertEqual(lint(handler, 'js'), [])
+        broken_handler = handler.replace(' && event.keyCode !== 229', '')
+        self.assertEqual([item.rule for item in lint(broken_handler, 'js')], ['F01'])
+        broken = run_js(setup + broken_handler + assertions)
         self.assertNotEqual(broken.returncode, 0)
         self.assertIn('1 !== 0', broken.stderr)
 
