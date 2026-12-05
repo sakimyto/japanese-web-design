@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Japanese Web Design catalog",
+  "description": "Version 1.1 contract. package.py check also checks ID uniqueness, source references and usage, audit parity, and unique triggers.",
+  "type": "object",
+  "required": ["version", "reviewedAt", "sources", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "url", "reviewedAt", "limits"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s/@?#]+(?:[/?#]|$)"
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "limits": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["id", "title", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": [
+            "typography",
+            "composition",
+            "layout",
+            "writing",
+            "forms",
+            "locale",
+            "accessibility",
+            "review"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "typography"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^T[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "composition"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^C[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "layout"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^L[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "writing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^W[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "forms"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^F[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "locale"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^N[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "accessibility"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^A[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "review"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^R[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "when",
+        "advice",
+        "example",
+        "exception",
+        "check",
+        "kind",
+        "scope",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[TCLWFNAR][0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "when": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "advice": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "example": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "exception": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "check": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["specification", "practice", "hypothesis"]
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["japanese", "mixed", "shared"]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["blocker", "major", "polish"]
+        },
+        "appliesTo": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["lp", "article", "dashboard", "form", "navigation", "all"]
+          },
+          "uniqueItems": true,
+          "if": {
+            "contains": {
+              "const": "all"
+            }
+          },
+          "then": {
+            "maxItems": 1
+          }
+        },
+        "badExample": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "goodExample": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        }
+      }
+    },
+    "code": {
+      "type": "object",
+      "required": ["language", "snippet"],
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["css", "html", "js"]
+        },
+        "snippet": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "```"
+          }
+        }
+      }
+    }
+  }
+}
