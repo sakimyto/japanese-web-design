@@ -63,6 +63,23 @@ class LintTests(unittest.TestCase):
         source = '<style>\nbody {\n letter-spacing: 2px;\n}\n</style>\n<ruby><rt>読</rt></ruby>'
         self.assertEqual([(item.line, item.rule) for item in lint(source, 'html')], [(3, 'T05'), (6, 'C08')])
 
+    def test_enter_guard_belongs_to_its_expression_bodied_handler(self):
+        cases = (
+            ("el.addEventListener('keydown', e => e.key === 'Enter' && !e.isComposing && send());\n"
+             "other.addEventListener('keydown', e => e.keyCode === 229);", [(1, 'F01')]),
+            ("el.addEventListener('keydown', (e) => (e.key === 'Enter' &&\n"
+             "  !e.isComposing && ready(1, 2) && e.keyCode !== 229 && send()));", []),
+            ("each(e => e.keyCode === 229,\n"
+             "  e => e.key === 'Enter' && !e.isComposing && send());", [(2, 'F01')]),
+            ("const sendOnEnter = e => e.key === 'Enter' && !e.isComposing &&\n"
+             "  events.some(e => e.keyCode === 229) && send();", [(1, 'F01')]),
+            ("const isIME = e => e.keyCode === 229;\n"
+             "if (e.key === 'Enter' && !e.isComposing) send();", [(2, 'F01')]),
+        )
+        for source, expected in cases:
+            with self.subTest(source=source):
+                self.assertEqual([(item.line, item.rule) for item in lint(source, 'js')], expected)
+
     def test_cli_exit_codes_and_locations(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             path = Path(tmp) / 'example.css'

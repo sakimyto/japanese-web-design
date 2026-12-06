@@ -104,9 +104,21 @@ def lint_js(text):
     stack = [0]
     parens = []
     closer = {}
+    expression_arrows = []
+    group_depth = 0
     controls = {'if', 'for', 'while', 'switch', 'catch', 'with'}
     for index, value in enumerate(values):
         previous = values[index - 1] if index else ''
+        # A comma or closing group ends an arrow body only outside its nested expressions.
+        if value in {',', ';', ')', ']', '}'}:
+            while expression_arrows and expression_arrows[-1][0] == group_depth:
+                expression_arrows.pop()
+        if value in {'(', '[', '{'}:
+            group_depth += 1
+        elif value in {')', ']', '}'}:
+            group_depth = max(0, group_depth - 1)
+        elif value == '=>' and values[index + 1:index + 2] != ['{']:
+            expression_arrows.append((group_depth, index))
         if value == '(':
             parens.append(index)
         elif value == ')' and parens:
@@ -118,7 +130,9 @@ def lint_js(text):
         elif value == '}' and len(stack) > 1:
             stack.pop()
         if index >= 2 and previous in {'.', '?.'} and value in {'key', 'keyCode', 'which', 'isComposing'}:
-            scopes.setdefault((stack[-1], values[index - 2]), {}).setdefault(value, []).append(index)
+            # Scope IDs are start tokens, so the larger ID is the innermost callable.
+            scope = max(stack[-1], expression_arrows[-1][1]) if expression_arrows else stack[-1]
+            scopes.setdefault((scope, values[index - 2]), {}).setdefault(value, []).append(index)
 
     def compared(index, targets, operators):
         return (
