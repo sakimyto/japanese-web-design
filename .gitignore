@@ -1,6 +1,3 @@
 dist/
 node_modules/
 __pycache__/
-.wrangler/
-.cloudflare/
-site/generated/

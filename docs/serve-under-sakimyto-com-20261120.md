@@ -2,6 +2,8 @@
 
 本人の依頼「sakimyto.comの下においたほうがよくないかい」「同一サービス内にのせたほうがよいならのせる」に基づく。公開ガイドの場所を `https://japanese-design.sakimyto.com/` から `https://sakimyto.com/japanese-web-design/` へ移す。
 
+> この文書は2026-11-20の移行記録。静的ガイドの生成と旧Workerは廃止済み。現行手順は [公開と復旧](releasing.md) を参照。
+
 ## 決めたこと
 
 このrepositoryとWorkerは分けたままにし、配信する経路だけを sakimyto.com へ向ける。sakimyto.com のアプリへは取り込まない。

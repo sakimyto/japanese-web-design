@@ -12,14 +12,6 @@
     }
   },
   "files": {
-    "includes": [
-      "**/*.json",
-      "**/*.js",
-      "**/*.mjs",
-      "!dist",
-      "!node_modules",
-      "!.wrangler",
-      "!.cloudflare"
-    ]
+    "includes": ["**/*.json", "**/*.js", "**/*.mjs", "!dist", "!node_modules"]
   }
 }

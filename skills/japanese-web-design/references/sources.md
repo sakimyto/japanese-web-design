@@ -1,6 +1,6 @@
 # 参照資料と限界
 
-資料確認日: 2026-11-08。原文の転載ではなく、自作の説明から参照する。
+資料確認日: 2026-12-05。原文の転載ではなく、自作の説明から参照する。
 
 ## jlreq
 
@@ -235,3 +235,21 @@ AAは24 CSS px基準と例外。44 CSS pxをAAの一律基準としない。
 [デジタル庁 リンクテキスト: アクセシビリティ](https://design.digital.go.jp/dads/foundations/link-text/accessibility/)
 
 リンク先が区別できる文言とアクセシブルな名前。
+
+## resize-text
+
+[W3C WCAG 2.2 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)
+
+1.4.4の文字拡大。1.4.10のリフローとは別に確認する。
+
+## webkit-ime
+
+[WebKitのIMEイベント順序の報告](https://bugs.webkit.org/show_bug.cgi?id=324380)
+
+特定環境の観測。すべてのSafariやIMEの動作を保証しない。
+
+## apg-dialog
+
+[WAI-ARIA APG Modal Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+
+ダイアログの設計パターン。製品ごとの削除条件や文言の正本ではない。

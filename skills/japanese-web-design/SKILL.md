@@ -3,7 +3,7 @@ name: japanese-web-design
 description: 日本語のWebサイトやUIを制作・改善・レビューするとき、既存のデザイン方針に和文の組版、和欧混植、情報密度、UI文言、IME入力の判断を加える。日本語の実文で見た目と使いやすさを調整する補助スキル。
 license: MIT
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # 日本語Webデザイン補助
@@ -26,6 +26,30 @@ metadata:
 | 正規化、通貨、万・億、日時、和暦、表の桁揃え | [locale.md](references/locale.md) |
 | 拡大、間隔変更、コントラスト、文字画像、読み上げ | [accessibility.md](references/accessibility.md) |
 | 案の比較、例外判断、効果の主張 | [review.md](references/review.md) |
+
+## 依頼別に読む順番
+
+上の分野別資料で該当IDの適用条件と例外を確認する。実装例は [recipes.md](references/recipes.md) の見出しで探す。
+
+| 依頼 | 先に見るルール | 実装例 |
+| --- | --- | --- |
+| LP | L01・C03・T07・W01・A02 | 「見出しが窮屈に見える」「短い見出しに文節で折り返す候補を置く」 |
+| 記事 | L03・C05・C08・A06 | 「本文の幅を日本語で検討する」「ルビと縦組みの数字を扱う」 |
+| ダッシュボード・表 | L05・N02・N04・N06 | 「金額・日付・長い列見出しを揃える」 |
+| フォーム | F01・F03・F06・F07・F08・A08 | 「氏名・郵便番号・電話番号を受け取る」「変換確定Enterと送信を分ける」 |
+| レビュー | R01・R03・R04・R05・R08 | [評価課題とスコアカード](references/evaluation.md)。適用箇所だけ実装例と照合する |
+
+## よくある失敗
+
+| 観測したこと | 参照 |
+| --- | --- |
+| Windowsだけ和文の画線が細い。欧文フォールバックの方が先に使われる | T02・T07 |
+| 狭い画面で見出し全体がはみ出すか、助詞だけが孤立する | C02・C03 |
+| 可変見出しで文字サイズを変えても、見た目の大きさがほとんど変わらない | A02 |
+| 変換候補の確定Enterでフォームやチャットが送信される | F01 |
+| 電話・郵便番号の先頭0が消える。変換中に入力が切れる | F06・F08 |
+| 「はい」だけでは削除される対象や影響が分からない | W01・W03 |
+| 表で「未集計」と実際の0円が区別できない | N02・N06 |
 
 ## 最初に見るところ
 
@@ -60,7 +84,10 @@ metadata:
 ```json
 {
   "target": "料金ページの見出し",
+  "location": "pricing.html の h1.price-hero、幅320 CSS px",
   "rule": "C03",
+  "severity": "polish",
+  "evidenceKind": "hypothesis",
   "status": "change",
   "evidence": "狭い画面で最後の一字だけが三行目に出る",
   "proposal": "コピーの意味を保ち、幅と文字サイズを比較する",
@@ -68,4 +95,4 @@ metadata:
 }
 ```
 
-`status` は `change`、`keep`、`not-applicable`、`unverified` で区別する。未実施の評価、全ブラウザ対応、WCAG全体への適合、CVRや滞在時間の改善は保証しない。
+`status` は `change`、`keep`、`not-applicable`、`unverified` で区別する。`severity` は実際の影響で決める。操作不能・データ喪失は `blocker`、理解・操作への支障は `major`、仕上げは `polish`。`evidenceKind` は参照したルールの `specification`、`practice`、`hypothesis`。確認手段と観測は `evidence` に書き、ルールの根拠の種類と混同しない。未実施の評価、全ブラウザ対応、WCAG全体への適合、CVRや滞在時間の改善は保証しない。

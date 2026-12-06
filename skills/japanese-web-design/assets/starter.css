@@ -1,12 +1,12 @@
 /* Optional starting values for Japanese prose. Preserve the project's tokens.
    These values are hypotheses, not conformance criteria. No font is fetched. */
 .jp-content:lang(ja) {
-  font-family: system-ui, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+  font-family: Arial, 'Hiragino Kaku Gothic ProN', Meiryo, 'Yu Gothic', sans-serif;
+  font-synthesis: none;
   font-size: 1rem;
   line-height: 1.75;
   letter-spacing: normal;
   word-break: normal;
-  line-break: strict;
   text-align: start;
 }
 
@@ -26,7 +26,10 @@
   overflow-wrap: anywhere;
 }
 
-/* Enable these modifiers only after comparing the actual font and content. */
+/* Put opt-in modifiers on the same element as jp-content. */
+.jp-content:lang(ja).jp-strict {
+  line-break: strict;
+}
 @supports (text-autospace: normal) {
   .jp-content:lang(ja).jp-autospace {
     text-autospace: normal;
@@ -34,7 +37,7 @@
 }
 
 @supports (text-spacing-trim: trim-start) {
-  .jp-content:lang(ja) .jp-trim-start {
+  .jp-content:lang(ja).jp-trim-start {
     text-spacing-trim: trim-start;
   }
 }

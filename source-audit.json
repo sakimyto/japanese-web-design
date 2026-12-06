@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-11-08",
-  "method": "Direct HTTP retrieval. Hashes identify fetched documents; HTTP success does not verify every claim.",
+  "method": "Direct HTTP retrieval. Hashes identify fetched documents; HTTP success does not verify every claim. Each result inherits checkedAt unless it has its own date.",
   "results": [
     {
       "id": "jlreq",
@@ -320,7 +320,9 @@
       "finalUrl": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
       "httpStatus": 200,
       "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
-      "bytes": 9390
+      "bytes": 9390,
+      "classification": "audit-only",
+      "reason": "併用候補の調査。個別ルールの根拠には使用しない。"
     },
     {
       "id": "vercel-web",
@@ -328,7 +330,9 @@
       "finalUrl": "https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md",
       "httpStatus": 200,
       "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
-      "bytes": 8055
+      "bytes": 8055,
+      "classification": "audit-only",
+      "reason": "横断レビューの比較対象。個別ルールの根拠には使用しない。"
     },
     {
       "id": "ja-webtypo",
@@ -336,7 +340,9 @@
       "finalUrl": "https://raw.githubusercontent.com/hanageruge/ja-webtypo-skill/main/SKILL.md",
       "httpStatus": 200,
       "sha256": "db675ab9196a6aa45c4d18d0f2fad4e3a34b7e201e2655357f712cff62e80018",
-      "bytes": 56955
+      "bytes": 56955,
+      "classification": "audit-only",
+      "reason": "既存の和文組版スキルの調査。個別ルールの根拠には使用しない。"
     },
     {
       "id": "japanese-review",
@@ -344,7 +350,9 @@
       "finalUrl": "https://raw.githubusercontent.com/y-endo/agents/main/.agents/skills/japanese-design-review/SKILL.md",
       "httpStatus": 200,
       "sha256": "8b8c2f70aee8e5d2e51971b48253bb17e9d4fec93d95268b1ed83358c8c1a79d",
-      "bytes": 8384
+      "bytes": 8384,
+      "classification": "audit-only",
+      "reason": "既存のレビュー手順の調査。個別ルールの根拠には使用しない。"
     },
     {
       "id": "awesome-design-jp",
@@ -352,7 +360,9 @@
       "finalUrl": "https://raw.githubusercontent.com/kzhrknt/awesome-design-md-jp/main/README.md",
       "httpStatus": 200,
       "sha256": "ca450b8b8b3ad0802ad7608e4422d8a3e432ad3a0a732cfca47b58d50a5fddfe",
-      "bytes": 269689
+      "bytes": 269689,
+      "classification": "audit-only",
+      "reason": "デザイン資料一覧の調査。個別ルールの根拠には使用しない。"
     },
     {
       "id": "skills-cli",
@@ -360,7 +370,36 @@
       "finalUrl": "https://raw.githubusercontent.com/vercel-labs/skills/main/docs/commands.md",
       "httpStatus": 200,
       "sha256": "04f29ee2e5baf0decb2d51f16dbb806e2c6ed491aeb38aa1f67595d8e6f7f413",
-      "bytes": 17972
+      "bytes": 17972,
+      "classification": "audit-only",
+      "reason": "インストール手順の確認。UIルールの根拠には使用しない。"
+    },
+    {
+      "id": "resize-text",
+      "requestedUrl": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+      "finalUrl": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+      "httpStatus": 200,
+      "sha256": "cd7f1d295aac048f0ccf14991b2496a0bd5f3f1f7e5730510b627f448dabdd21",
+      "bytes": 56301,
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "webkit-ime",
+      "requestedUrl": "https://bugs.webkit.org/show_bug.cgi?id=324380",
+      "finalUrl": "https://bugs.webkit.org/show_bug.cgi?id=324380",
+      "httpStatus": 200,
+      "sha256": "0e9fb6185f5974ce875fb4615be2265790996bc1796c1daff95ca0238f207a30",
+      "bytes": 41657,
+      "checkedAt": "2026-12-05"
+    },
+    {
+      "id": "apg-dialog",
+      "requestedUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "finalUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "httpStatus": 200,
+      "sha256": "9e213d63fefd09b4a06b8581b9edfe539cf5876068810542cf0c79b1578d4594",
+      "bytes": 43148,
+      "checkedAt": "2026-12-05"
     }
   ]
 }
