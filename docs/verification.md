@@ -61,7 +61,7 @@ ZIPのSHA-256は `812a52dce3261dc0597b7279cf60d21ab23ed171e233cf63abe6327453a043
 旧版との比較では64ルールのIDを保ち、カタログの既存フィールドと型を全件維持した。分野別資料は `catalog.json` から生成し、42件の引用資料と監査記録のURLを照合した。6件の監査専用資料は、個別ルールの出典と区別した。
 
 - `bun run build` と `bun run test` が成功。30テストには、壊したカタログ、ZIPへの余分なファイルや秘密情報の混入、静的チェッカーの反例、Node.js上での実装例の実行を含む。独自Enterの229ガードだけを除いた変種では、変換確定時に誤送信してテストが失敗した。
-- `python3 scripts/package.py pack` を繰り返し、14ファイルのZIPがバイト単位で一致した。1.1.0のSHA-256は `01540bf1cf4dce7ee22dc6084112d74ff776d46ed2b8cdb11d9d7276f1d1b78b`。
+- `python3 scripts/package.py pack` を繰り返し、14ファイルのZIPがバイト単位で一致した。レシピの修正（`1d68dc4`）を含む1.1.0開発版のSHA-256は `c0c4eaca3dc2449b3a2dd75900b98bfecc2f11214ed989fcdeffccd6eed6ff08`。再確認するには `shasum -a 256 dist/japanese-web-design-1.1.0.zip` を実行する。
 - v1.0.1タグから元のパッカーで再生成したZIPも、上の公開済みSHA-256と一致した。タグと `release-evidence.json` は変更していない。
 
 1.1.0は未公開。実機SafariとIME、ブラウザでの文字拡大、支援技術、8課題の比較評価、スキルCLIでの導入、本体アプリへの取り込みは今回の検証に含めていない。
